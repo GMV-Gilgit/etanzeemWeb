@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register | e-Tanzeem</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="./images/E Tanzeem logo.png">
+<style>
+:root {
+  --green:#2e8b3a;
+  --green-light:#3daa4a;
+  --text:#1a1f1c;
+  --muted:#7a917d;
+  --border:#e2ede3;
+  --bg:#f6faf6;
+}
+
+/* reset */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:linear-gradient(180deg,#f0f9f1,#ffffff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+
+/* container */
+.register-container{
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  padding:36px;
+  border-radius:16px;
+  border:1px solid var(--border);
+  box-shadow:0 20px 50px rgba(0,0,0,0.08);
+}
+
+/* logo */
+.logo{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.logo img{
+  height:60px;
+}
+
+/* title */
+h2{
+  font-family:'Sora',sans-serif;
+  text-align:center;
+  margin-bottom:8px;
+}
+
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:24px;
+}
+
+/* form */
+.form-group{
+  margin-bottom:16px;
+}
+
+label{
+  font-size:13px;
+  margin-bottom:6px;
+  display:block;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  font-size:14px;
+}
+
+input:focus{
+  outline:none;
+  border-color:var(--green);
+}
+
+/* button */
+.btn{
+  width:100%;
+  padding:13px;
+  background:var(--green);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-family:'Sora';
+  font-weight:600;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.btn:hover{
+  background:var(--green-light);
+}
+
+/* footer */
+.form-footer{
+  text-align:center;
+  margin-top:16px;
+  font-size:13px;
+}
+
+.form-footer a{
+  color:var(--green);
+  text-decoration:none;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+  <div class="logo">
+    <img src="./images/E Tanzeem logo.png" alt="">
+  </div>
+
+  <h2>Request For Demo</h2>
+  <p class="subtitle">Join e-Tanzeem and manage your organization digitally</p>
+
+  <form>
+    
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your name" required>
+    </div>
+
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="Enter your email" required>
+    </div>
+    
+    <div class="form-group">
+      <label>Contact Number</label>
+      <input type="number" placeholder="Enter contact number">
+    </div>
+
+    <div class="form-group">
+      <label>Tanzeem Name</label>
+      <input type="text" placeholder="Enter Tanzeem name">
+    </div>
+
+     <div class="form-group">
+      <label>Tanzeem Address or Location</label>
+      <input type="text" placeholder="Enter Tanzeem address or location">
+    </div>
+
+    <button class="btn">Request For Demo</button>
+
+  </form>
+
+  <div class="form-footer">
+    Already have an account? <a href="https://www.app.etanzeem.com/">Login</a>
+  </div>
+
+</div>
+
+</body>
+</html>

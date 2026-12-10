@@ -1,0 +1,67 @@
+# ===== e-Tanzeem (etanzeem.com) .htaccess =====
+# Place in the root folder of the main site (public_html or the etanzeem.com folder).
+
+DirectoryIndex index.html index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. Force HTTPS (all hosts, including subdomains)
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Remove "www" for the main domain only
+RewriteCond %{HTTP_HOST} ^www\.etanzeem\.com$ [NC]
+RewriteRule ^ https://etanzeem.com%{REQUEST_URI} [L,R=301]
+
+# 3. Clean URLs for the main domain only: /termsofservice -> termsofservice.html
+#    (the .html URLs keep working too, so the Play Store link is safe either way)
+RewriteCond %{HTTP_HOST} ^etanzeem\.com$ [NC]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# 4. Short aliases
+RewriteCond %{HTTP_HOST} ^etanzeem\.com$ [NC]
+RewriteRule ^(privacy|privacy-policy)/?$ /privacypolicy.html [L,R=301]
+RewriteCond %{HTTP_HOST} ^etanzeem\.com$ [NC]
+RewriteRule ^(terms|terms-of-service|tos)/?$ /termsofservice.html [L,R=301]
+</IfModule>
+
+# Block directory listing and hidden files
+Options -Indexes
+<FilesMatch "^\.(?!well-known)">
+  Require all denied
+</FilesMatch>
+
+# Custom 404 (create 404.html, or delete this line)
+ErrorDocument 404 /404.html
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# Browser caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 1 hour"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
